@@ -4,17 +4,17 @@
     "type": "object",
     "properties": {
       "domain": { "type": "string", "title": "Domain" },
-      "pricingUrl": { "type": "string", "title": "Pricing URL" },
-      "detectedTierNames": { "type": "array", "title": "Detected Tiers" },
-      "minPaidPriceUsd": { "type": "number", "title": "Entry Paid ($)" },
-      "maxListedPriceUsd": { "type": "number", "title": "Top Listed ($)" },
-      "hasFreeTier": { "type": "boolean", "title": "Free Tier" },
-      "hasEnterpriseTier": { "type": "boolean", "title": "Enterprise" },
-      "pricingModels": { "type": "array", "title": "Billing Models" },
-      "annualDiscountText": { "type": "string", "title": "Annual Discount" },
-      "pricingChanged": { "type": "boolean", "title": "Changed?" },
-      "pricingFingerprint": { "type": "string", "title": "SHA-256 Hash" },
-      "pricingSummary": { "type": "string", "title": "Summary" }
+      "pricingUrl": { "type": ["string", "null"], "title": "Pricing URL" },
+      "detectedTierNames": { "type": ["array", "null"], "title": "Detected Tiers" },
+      "minPaidPriceUsd": { "type": ["number", "null"], "title": "Entry Paid ($)" },
+      "maxListedPriceUsd": { "type": ["number", "null"], "title": "Top Listed ($)" },
+      "hasFreeTier": { "type": ["boolean", "null"], "title": "Free Tier" },
+      "hasEnterpriseTier": { "type": ["boolean", "null"], "title": "Enterprise" },
+      "pricingModels": { "type": ["array", "null"], "title": "Billing Models" },
+      "annualDiscountText": { "type": ["string", "null"], "title": "Annual Discount" },
+      "pricingChanged": { "type": ["boolean", "null"], "title": "Changed?" },
+      "pricingFingerprint": { "type": ["string", "null"], "title": "SHA-256 Hash" },
+      "pricingSummary": { "type": ["string", "null"], "title": "Summary" }
     }
   },
   "views": {
