@@ -1,0 +1,51 @@
+{
+  "title": "SaaS Pricing Page Extractor & Diff Monitor Input",
+  "description": "Enter SaaS vendor domains (e.g., linear.app, supabase.com, vercel.com) or direct /pricing URLs to extract structured pricing tiers, billing models, entry prices, and a deterministic SHA-256 change fingerprint.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "SaaS Domains or Pricing URLs",
+      "type": "array",
+      "description": "List of SaaS company domains (auto-discovers /pricing) or exact pricing page URLs.",
+      "editor": "stringList",
+      "prefill": [
+        "linear.app",
+        "supabase.com",
+        "vercel.com",
+        "apify.com"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 300
+    },
+    "previousFingerprints": {
+      "title": "Previous Pricing Fingerprints (Optional Diff Mode)",
+      "type": "object",
+      "description": "Optional map of { domain: sha256Hash } from a previous run. Sets pricingChanged=true whenever extracted tiers or listed prices change.",
+      "editor": "json",
+      "default": {}
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Pages",
+      "type": "integer",
+      "description": "Number of SaaS pricing pages fetched concurrently (1–15).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 15
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP timeout in milliseconds per request.",
+      "default": 9000,
+      "minimum": 2000,
+      "maximum": 20000
+    }
+  },
+  "required": [
+    "targets"
+  ]
+}

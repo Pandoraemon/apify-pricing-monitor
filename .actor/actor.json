@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "saas-pricing-diff-monitor",
+  "title": "SaaS Pricing Page Extractor & Change-Diff Monitor (MCP)",
+  "description": "Extract structured SaaS pricing tiers, monthly/annual prices, billing models (freemium, seat-based, usage-based, enterprise), free trial & discount signals, plus a noise-free SHA-256 pricing fingerprint for automated n8n/Clay competitor tracking.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string", "title": "Domain" },
+      "pricingUrl": { "type": "string", "title": "Pricing URL" },
+      "detectedTierNames": { "type": "array", "title": "Detected Tiers" },
+      "minPaidPriceUsd": { "type": "number", "title": "Entry Paid ($)" },
+      "maxListedPriceUsd": { "type": "number", "title": "Top Listed ($)" },
+      "hasFreeTier": { "type": "boolean", "title": "Free Tier" },
+      "hasEnterpriseTier": { "type": "boolean", "title": "Enterprise" },
+      "pricingModels": { "type": "array", "title": "Billing Models" },
+      "annualDiscountText": { "type": "string", "title": "Annual Discount" },
+      "pricingChanged": { "type": "boolean", "title": "Changed?" },
+      "pricingFingerprint": { "type": "string", "title": "SHA-256 Hash" },
+      "pricingSummary": { "type": "string", "title": "Summary" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "SaaS Pricing Matrix",
+      "transformation": {
+        "fields": [
+          "domain",
+          "detectedTierNames",
+          "minPaidPriceUsd",
+          "maxListedPriceUsd",
+          "hasFreeTier",
+          "hasEnterpriseTier",
+          "pricingModels",
+          "annualDiscountText",
+          "pricingChanged",
+          "pricingSummary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "detectedTierNames": { "label": "Tiers", "format": "array" },
+          "minPaidPriceUsd": { "label": "Min Paid ($)", "format": "number" },
+          "maxListedPriceUsd": { "label": "Max Listed ($)", "format": "number" },
+          "hasFreeTier": { "label": "Free Tier", "format": "boolean" },
+          "hasEnterpriseTier": { "label": "Enterprise", "format": "boolean" },
+          "pricingModels": { "label": "Models", "format": "array" },
+          "annualDiscountText": { "label": "Annual Discount", "format": "text" },
+          "pricingChanged": { "label": "Changed?", "format": "boolean" },
+          "pricingSummary": { "label": "Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}

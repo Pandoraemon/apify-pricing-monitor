@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SaaS Pricing Snapshot & Diff Output",
+  "description": "Links to structured per-vendor pricing records and batch summary JSON.",
+  "type": "object",
+  "properties": {
+    "pricingRecords": {
+      "type": "string",
+      "title": "SaaS Pricing Matrix Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Batch Executive Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

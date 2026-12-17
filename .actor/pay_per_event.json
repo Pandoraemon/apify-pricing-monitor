@@ -1,0 +1,9 @@
+[
+  {
+    "pricing-checked": {
+      "eventTitle": "SaaS pricing page extracted",
+      "eventDescription": "Charged once per successfully extracted public SaaS pricing page (includes structured tiers, billing models, entry/max prices, and SHA-256 diff fingerprint). Invalid or unreachable domains are never charged.",
+      "eventPriceUsd": 0.025
+    }
+  }
+]

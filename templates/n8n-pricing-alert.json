@@ -1,0 +1,48 @@
+{
+  "name": "Weekly Competitor SaaS Pricing Change Monitor (Apify -> Slack)",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }] } },
+      "id": "weekly-trigger",
+      "name": "Every Monday 8 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/pandoraemon~saas-pricing-diff-monitor/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"targets\": [\"linear.app\", \"supabase.com\", \"vercel.com\", \"apify.com\"]\n}"
+      },
+      "id": "run-pricing",
+      "name": "Extract Competitor Pricing (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"💰 *Pricing Snapshot* for *{{ $json.domain }}*\\n{{ $json.pricingSummary }}\\nURL: {{ $json.pricingUrl }}\"\n}"
+      },
+      "id": "slack-post",
+      "name": "Post Pricing Digest to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Every Monday 8 AM": { "main": [[{ "node": "Extract Competitor Pricing (Apify)", "type": "main", "index": 0 }]] },
+    "Extract Competitor Pricing (Apify)": { "main": [[{ "node": "Post Pricing Digest to Slack", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
